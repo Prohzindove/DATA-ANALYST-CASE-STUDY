@@ -191,13 +191,13 @@ R09, R10 and R08 were the first retirement candidates. Counting returns as posit
 
 # Skills Gained
 
-- **Data profiling and quality checks** — Identified missing values, duplicate keys and incomplete reporting periods. Verified that joins preserved the sales-line grain.
-- **SQL and data modelling** — Built reusable Databricks views and used date-aware joins to match sales to the customer tiers and product costs valid at the time.
-- **Retail sales analysis** — Compared fiscal periods, ranked category and store contributions, and separated changes in net sales into volume, net sales per unit and other effects.
-- **Campaign evaluation** — Compared treatment and holdout spending before and after launch, estimated baseline-adjusted sales impact and calculated the sample size needed to detect a 5% uplift.
-- **Data reconciliation** — Traced differences between Marketing, legacy reports and transaction-level data to reporting dates, returns, discounts and dispensing fees.
-- **Visualisation and business communication** — Used Python charts, Mermaid diagrams and a written report to explain findings and support recommendations.
-- **Natural-language analytics** — Configured a Databricks Genie agent so users could ask questions about retail data in plain language.
+- **Data profiling and quality checks** - Identified missing values, duplicate keys and incomplete reporting periods. Verified that joins preserved the sales-line grain.
+- **SQL and data modelling** - Built reusable Databricks views and used date-aware joins to match sales to the customer tiers and product costs valid at the time.
+- **Retail sales analysis** - Compared fiscal periods, ranked category and store contributions, and separated changes in net sales into volume, net sales per unit and other effects.
+- **Campaign evaluation** - Compared treatment and holdout spending before and after launch, estimated baseline-adjusted sales impact and calculated the sample size needed to detect a 5% uplift.
+- **Data reconciliation** - Traced differences between Marketing, legacy reports and transaction-level data to reporting dates, returns, discounts and dispensing fees.
+- **Visualisation and business communication** - Used Python charts, Mermaid diagrams and a written report to explain findings and support recommendations.
+- **Natural-language analytics** - Configured a Databricks Genie agent so users could ask questions about retail data in plain language.
 
 # Conclusion
 Higher unit volume drove the largest share of sales growth. The reconciliations showed how dates, returns, discounts and dispensing fees can change reported results. The gold layer provides a traceable basis for monthly reporting, and the campaign results support a follow-up test before scaling.
