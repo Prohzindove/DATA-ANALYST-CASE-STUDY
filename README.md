@@ -1,15 +1,21 @@
-Dis-Chem Retail Analytics Case Study
+# Dis-Chem Retail Analytics Case Study
+
 A retail analytics case study built in Databricks. It uses 315,182 transaction lines to explain sales performance, analyse Wellness Club spending, evaluate a campaign and reconcile Marketing and legacy reports with the gold layer.
-Project objective
+
+# Project objective
+
 Answer six retail business questions and make the underlying sales data accessible through a Databricks Genie agent. The analysis covers fiscal sales by category, member spending, growth by category and store, Marketing reconciliation, campaign performance and legacy reporting.
-Tools used
+
+# Tools used
 Tool	Role
 Databricks SQL	Data inspection, joins, reusable views, metric calculations and reconciliations
 Python with pandas and Matplotlib	Parallel analysis and visualisation in a separate notebook
 Databricks Genie	Natural-language questions over configured data sources
 Mermaid	Diagrams of the joins used in the final SQL notebook
-Data model and joins
+
+# Data model and joins
 core_sales starts with one row per sales line. Product, store and date attributes are added through left joins. Walk-in transactions and signed returns remain in the sales data. The customer join uses the tier valid on the transaction date. The cost join selects the latest available cost dated on or before each sale and preserves the sales-line grain.
+
 ```mermaid
 flowchart TD
     S["fact_sales_line"] -->|"Sales-line base"| CS["core_sales"]
@@ -143,22 +149,26 @@ FROM member_spend
 GROUP BY audience_group
 ORDER BY audience_group;
 </details>Summary of findings
-Business question	Result
+
+# Business question	Result
 1. Fiscal sales by category	The analysis covers 12 FY2026 periods and five FY2027 periods. Across all six categories, sales for the first four complete periods rose from R45.21 million in FY2026 to R53.60 million in FY2027. FY2027 P05 is partial.
 2. Wellness Club membership and annual spending	The customer data contains 6,240 distinct members. The 6,237 purchasing members spent R133.83 million in FY2026, averaging R21,457.59 with a median of R12,334.13.
 3. Growth by category, store, price and volume	Net sales reached R68.82 million, R72.37 million and R78.64 million across the three half-years. Comparing H1 2025 with H1 2026, sales rose R9.82 million (14.3%). Beauty led category growth and S026 led store growth in rand terms. The increase comprised 55.7% volume, 37.6% change in net sales per unit and 6.7% other product–store changes.
 4. Category earnings and Marketing reconciliation	Beauty (R60.36 million) and Dispensary (R56.88 million) led gold-layer net sales across January 2025 to June 2026. Both sources ranked categories in the same order. Dispensing fees explained R13.03 million of the R18.06 million gap.
 5. March campaign and holdout	The treatment group spent 18.64% more per customer than the holdout after launch. The pre/post change relative to the holdout implied R4.10 million in additional net sales under a common-trend assumption. Detecting a 5% uplift would require 7,521 customers per group under an equal-group design with 80% power and a two-sided 5% significance level.
 6. Legacy reporting	R09, R10 and R08 were the first retirement candidates. Counting returns as positive reproduced R01’s published March figures across all six categories and explained the R521,060.92 gap to signed March gross sales. Aligning fiscal dates and applying discounts and dispensing fees reconciled the totals to gold-layer fiscal net sales.
-Limitations
+
+# Limitations
 - FY2027 P05 is partial. The 4-4-5 calendar also creates periods of different lengths, so use comparable periods for performance comparisons.
 - Recorded costs covered 51,915 of 315,182 sales lines (16.47%) in the cost-joined view. This limits conclusions about category profitability.
 - The net sales per unit effect can reflect selling prices, discounts and dispensing fees. The decomposition assigns pairs with zero or negative net units in either period to other growth.
 - The campaign estimate depends on a common spending trend without the campaign, and the sample size assumes variability similar to the March holdout. The estimate measures sales revenue. Campaign costs and margin still need to be assessed.
 - The monthly reconciliation quantifies the remaining Marketing gaps. Their causes require confirmation from the reporting owner.
-Recommendations
+
+# Recommendations
 1. Standardise monthly reporting. Use gold-layer net sales and the fiscal calendar. Investigate Marketing’s April and June differences and confirm R01’s return-sign logic before moving users to a replacement report.
 2. Protect the volume gains. Identify the products and stores that drove unit growth, then check stock availability and replenishment.
 3. Test before increasing the campaign budget. Confirm the eligible audience and assignment method, recalculate sample size if the design changes and assess incremental margin against campaign costs.
-Conclusion
+
+# Conclusion
 Higher unit volume drove the largest share of sales growth. The reconciliations showed how dates, returns, discounts and dispensing fees can change reported results. The gold layer provides a traceable basis for monthly reporting, and the campaign results support a follow-up test before scaling.
