@@ -7,12 +7,13 @@ A retail analytics case study built in Databricks. It uses 315,182 transaction l
 Answer six retail business questions and make the underlying sales data accessible through a Databricks Genie agent. The analysis covers fiscal sales by category, member spending, growth by category and store, Marketing reconciliation, campaign performance and legacy reporting.
 
 # Tools used
-Tool|	Role|
-...|...|
-|Databricks SQL	|Data inspection, joins, reusable views, metric calculations and reconciliations
-|Python with pandas and Matplotlib	|Parallel analysis and visualisation in a separate notebook
-|Databricks Genie	|Natural-language questions over configured data sources
-|Mermaid	|Diagrams of the joins used in the final SQL notebook
+
+| Tool | Role |
+| --- | --- |
+| Databricks SQL | Inspected, joined and analysed the retail data. |
+| Python (pandas and Matplotlib) | Analysed results and created charts in a separate notebook. |
+| Databricks Genie | Answered questions about the retail data in plain language. |
+| Mermaid | Visualised how the source tables and SQL views connect. |
 
 # Data model and joins
 core_sales starts with one row per sales line. Product, store and date attributes are added through left joins. Walk-in transactions and signed returns remain in the sales data. The customer join uses the tier valid on the transaction date. The cost join selects the latest available cost dated on or before each sale and preserves the sales-line grain.
