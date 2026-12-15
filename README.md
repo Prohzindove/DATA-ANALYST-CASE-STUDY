@@ -1,3 +1,5 @@
+<img width="640" height="360" alt="Dischem_Avatar_640x360" src="https://github.com/user-attachments/assets/a906805f-8972-4b2f-97db-b6217239d37c" />
+
 # Dis-Chem Retail Analytics Case Study
 
 A retail analytics case study built in Databricks. It uses 315,182 transaction lines to explain sales performance, analyse Wellness Club spending, evaluate a campaign and reconcile Marketing and legacy reports with the gold layer.
