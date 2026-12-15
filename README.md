@@ -150,7 +150,7 @@ GROUP BY audience_group
 ORDER BY audience_group;
 </details>Summary of findings
 
-# Business question	Result
+# Business Question	Result
 1. Fiscal sales by category	The analysis covers 12 FY2026 periods and five FY2027 periods. Across all six categories, sales for the first four complete periods rose from R45.21 million in FY2026 to R53.60 million in FY2027. FY2027 P05 is partial.
 2. Wellness Club membership and annual spending	The customer data contains 6,240 distinct members. The 6,237 purchasing members spent R133.83 million in FY2026, averaging R21,457.59 with a median of R12,334.13.
 3. Growth by category, store, price and volume	Net sales reached R68.82 million, R72.37 million and R78.64 million across the three half-years. Comparing H1 2025 with H1 2026, sales rose R9.82 million (14.3%). Beauty led category growth and S026 led store growth in rand terms. The increase comprised 55.7% volume, 37.6% change in net sales per unit and 6.7% other product–store changes.
